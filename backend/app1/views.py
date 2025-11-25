@@ -28,14 +28,29 @@ def get_cart(request):
     items = CartItem.objects.all()
     serializer = CartItemSerializer(items, many=True)
     return Response(serializer.data)
-
 @api_view(['POST'])
-def add_to_cart(request):
-    serializer = CartItemSerializer(data=request.data)
-    if serializer.is_valid():
-        serializer.save()
-        return Response(serializer.data, status=status.HTTP_201_CREATED)
-    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+def checkout(request):
+    data = request.data
+
+    if not isinstance(data, list):
+        return Response({"error": "Expected a list of items"}, status=400)
+
+    saved_items = []
+
+    for item in data:
+        serializer = CartItemSerializer(data=item)
+        if serializer.is_valid():
+            serializer.save()
+            saved_items.append(serializer.data)
+        else:
+            return Response(serializer.errors, status=400)
+
+    return Response(
+        {"message": "Checkout successful", "items": saved_items},
+        status=201
+    )
+
+
 
 @api_view(['DELETE'])
 def delete_item(request, pk):

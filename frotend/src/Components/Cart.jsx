@@ -1,49 +1,45 @@
 import React from "react";
-import "./Cart.css";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-
+import "./Cart.css";
 
 const Cart = ({ cartItems, onRemoveItem }) => {
+  const navigate = useNavigate();
+
   const totalPrice = cartItems.reduce((acc, item) => {
-    const price = parseInt(item.price.replace(/₹|\/.*/g, ""));
+    const price = Number(item.price.replace(/[^0-9]/g, ""));
     return acc + price * (item.quantity || 1);
   }, 0);
 
-  // ✅ Send cart data to Django backend when user checks out
-const navigate = useNavigate();
-
-const handleCheckout = async () => {
-  if (cartItems.length === 0) {
-    alert("Your cart is empty!");
-    return;
-  }
-
-  try {
-    for (let item of cartItems) {
-      await axios.post("http://127.0.0.1:8000/cart/checkout/", {
-      // await axios.post("http://127.0.0.1:8000/api/cart/add/", {
-
-        user: 1,
-        product_name: item.name,
-        price: parseInt(item.price.replace(/₹|\/.*/g, "")),
-        quantity: item.quantity,
-        image: item.image,
-      });
+  const handleCheckout = async () => {
+    if (cartItems.length === 0) {
+      alert("Your cart is empty!");
+      return;
     }
 
-    alert("✅ Checkout successful!");
-    navigate("/thank-you"); // ✅ redirect after success
-  } catch (error) {
-    console.error("Error during checkout:", error);
-    alert("❌ Failed to send cart to server.");
-  }
-};
+    try {
+      const payload = cartItems.map((item) => ({
+        user: 1,
+        product_name: item.name,
+        price: Number(item.price.replace(/[^0-9]/g, "")),
+        quantity: item.quantity,
+        image: item.image,
+      }));
 
+      await axios.post("http://127.0.0.1:8000/cart/checkout/", payload);
+
+      alert("Checkout successful!");
+      navigate("/thank-you");
+    } catch (error) {
+      console.error("Checkout Error:", error);
+      alert("Failed to send cart to server.");
+    }
+  };
 
   return (
-    <div className="cart-container"> 
-    <h2>🛒 Your Cart</h2>
+    <div className="cart-container">
+      <h2>🛒 Your Cart</h2>
+
       {cartItems.length === 0 ? (
         <h4>Your cart is empty.</h4>
       ) : (
@@ -64,12 +60,11 @@ const handleCheckout = async () => {
           <button className="checkout-btn" onClick={handleCheckout}>
             Checkout
           </button>
-
         </div>
       )}
-
     </div>
   );
 };
 
 export default Cart;
+

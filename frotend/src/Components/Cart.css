@@ -1,4 +1,4 @@
-/* ===== Cart Container ===== */
+
 .cart-container {
   padding: 60px 30px;
   text-align: center;
@@ -11,7 +11,7 @@
   overflow: hidden;
 }
 
-/* Add subtle overlay for contrast */
+
 .cart-container::before {
   content: "";
   position: absolute;
@@ -43,7 +43,6 @@
   z-index: 1;
 }
 
-/* ===== Cart List ===== */
 .cart-list {
   max-width: 900px;
   margin: 0 auto;
@@ -51,7 +50,7 @@
   z-index: 1;
 }
 
-/* ===== Individual Cart Item ===== */
+
 .cart-item {
   display: flex;
   align-items: center;
@@ -78,7 +77,7 @@
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
 }
 
-/* ===== Cart Details ===== */
+
 .cart-details {
   flex-grow: 1;
   text-align: left;
@@ -96,7 +95,7 @@
   color: #555;
 }
 
-/* ===== Remove Button ===== */
+
 .cart-item button {
   background: linear-gradient(90deg, #e63946, #b71c1c);
   border: none;
@@ -115,7 +114,6 @@
   transform: scale(1.05);
 }
 
-/* ===== Total Section ===== */
 .total {
   text-align: right;
   font-weight: bold;
@@ -127,7 +125,7 @@
   z-index: 1;
 }
 
-/* ===== Checkout Button ===== */
+
 .checkout-btn {
   background: linear-gradient(135deg, #50c000, #70e000);
   color: #fff;
@@ -151,7 +149,6 @@
   box-shadow: 0 8px 24px rgba(56, 167, 0, 0.5);
 }
 
-/* ===== Responsive Design ===== */
 @media (max-width: 900px) {
   .cart-item {
     flex-direction: column;

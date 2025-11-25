@@ -9,7 +9,7 @@
   height: 100vh;
 }
 
-/* Card style */
+
 .signup-container form {
   background: white;
   padding: 40px 50px;
@@ -18,11 +18,10 @@
   display: flex;
   flex-direction: column;
   width: 350px;
-  /* justify-content: center; */
   text-align: center;
 }
 
-/* Heading */
+
 .signup-container h2 {
 
   margin-bottom: 25px;
@@ -30,7 +29,7 @@
   
 }
 
-/* Inputs */
+
 .signup-container input {
   margin: 10px 0;
   padding: 12px 15px;
@@ -46,7 +45,6 @@
   box-shadow: 0 0 5px rgba(116, 235, 213, 0.5);
 }
 
-/* Button */
 .signup-container button {
   background: linear-gradient(to right, #74ebd5, #acb6e5);
   color: white;

@@ -1,4 +1,4 @@
-/* ===== Global Styles ===== */
+
 * {
   margin: 0;
   padding: 0;
@@ -6,7 +6,6 @@
   font-family: "Poppins", sans-serif;
 }
 
-/* ===== Navbar Container ===== */
 nav {
   display: flex;
   justify-content: space-between;
@@ -20,7 +19,6 @@ nav {
   transition: background 0.4s ease;
 }
 
-/* ===== Logo Section ===== */
 .img {
   width: 55px;
   height: 55px;
@@ -34,7 +32,6 @@ nav {
   transform: scale(1.1);
 }
 
-/* ===== Logo Text ===== */
  nav h1 {
   color: #ecf0f1;
   text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
@@ -46,7 +43,6 @@ nav {
   font-size: 1.8rem;
 }
 
-/* ===== Nav Links ===== */
 .main {
   display: flex;
   gap: 60px;
@@ -62,7 +58,6 @@ nav {
   transition: color 0.3s ease;
 }
 
-/* Underline animation */
 .main li a::after {
   content: "";
   position: absolute;
@@ -82,7 +77,6 @@ nav {
   width: 100%;
 }
 
-/* ===== Premium Button ===== */
  nav button {
   border-radius: 10px;
   background: linear-gradient(90deg, #f1c40f, #f39c12);
@@ -102,9 +96,6 @@ nav {
   box-shadow: 0 6px 14px rgba(241, 196, 15, 0.4);
 }
 
-
-
-/* ===== Responsive Design ===== */
 @media (max-width: 900px) {
   nav {
     flex-direction: column;
